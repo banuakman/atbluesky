@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>at Blue Sky | Transformation Coaching · Consulting · Facilitation</title>
-<meta name="description" content="Empowering humans at the core of transformation. Coaching, consulting and facilitation on the human side of change. Coming soon.">
+<meta name="description" content="Empowering humans at the core of transformation. Coaching, consulting and facilitation on the human side of change. Book a free 30-minute intro coaching session.">
 <link rel="canonical" href="https://atbluesky.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="at Blue Sky | Transformation Coaching · Consulting · Facilitation">
 <meta property="og:url" content="https://atbluesky.com/">
 <meta property="og:title" content="Empowering humans at the core of transformation">
-<meta property="og:description" content="Coaching · Consulting · Facilitation. Coming soon.">
+<meta property="og:description" content="Coaching · Consulting · Facilitation. Book a free 30-minute intro coaching session.">
 <meta property="og:image" content="https://atbluesky.com/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="at Blue Sky. Empowering humans at the core of transformation. Coaching, consulting, facilitation.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Empowering humans at the core of transformation">
-<meta name="twitter:description" content="Coaching · Consulting · Facilitation. Coming soon.">
+<meta name="twitter:description" content="Coaching · Consulting · Facilitation. Book a free 30-minute intro coaching session.">
 <meta name="twitter:image" content="https://atbluesky.com/assets/og.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23F3D55B' d='M32 2c2 16 8 26 30 30-22 4-28 14-30 30-2-16-8-26-30-30 22-4 28-14 30-30z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -35,16 +35,17 @@
   --gl:max(20px,env(safe-area-inset-left,0px)); --gr:max(20px,env(safe-area-inset-right,0px));
 }
 *{box-sizing:border-box}
-html,body{margin:0;height:100%}
+html,body{margin:0}
+html{background:#040F3F}
 body{
   background:
     radial-gradient(70% 60% at 94% 4%,rgba(226,238,255,.38) 0%,rgba(191,220,255,.16) 24%,rgba(120,170,255,.07) 46%,rgba(18,64,216,0) 68%),
     linear-gradient(168deg,#1240D8 0%,#0E36B2 32%,#0A2C8A 62%,#040F3F 100%);
   background-attachment:fixed;
   color:var(--white);font-family:var(--body);font-size:clamp(.92rem,1.85vh,1.1rem);line-height:1.5;-webkit-font-smoothing:antialiased;
-  display:flex;flex-direction:column;height:100vh;height:100svh;overflow:auto;
+  display:flex;flex-direction:column;min-height:100vh;min-height:100svh;
 }
-main{flex:1;min-height:0;overflow:auto;display:flex;align-items:center;justify-content:center;padding:clamp(12px,3vh,40px) var(--gr) clamp(8px,2vh,24px) var(--gl)}
+main{flex:1;display:flex;align-items:center;justify-content:center;padding:clamp(12px,3vh,40px) var(--gr) clamp(8px,2vh,24px) var(--gl)}
 .col{width:100%;max-width:50rem;display:grid;gap:clamp(.55rem,1.8vh,1.4rem)}
 /* the artwork has 11.3% of clear space before the a; pull it left so the a sits on the column's edge */
 .logo{--logo-w:min(250px,56vw,30vh);width:var(--logo-w);margin-left:calc(var(--logo-w) * -0.1133);height:auto;display:block}
@@ -57,7 +58,13 @@ h1{font-family:var(--display);font-weight:400;font-size:clamp(1.5rem,min(4.4vw,5
 .strap{font-family:var(--display);font-weight:500;font-size:.82rem;letter-spacing:.24em;text-transform:uppercase;color:var(--slate);margin:.2rem 0 0}
 .email{font-family:var(--display);font-weight:500;color:var(--white);text-decoration:none;border-bottom:1px solid rgba(243,213,91,.6);padding-bottom:.1rem;width:max-content}
 .email:hover{border-bottom-color:var(--sun)}
-form{display:grid;gap:clamp(.35rem,.8vh,.6rem);max-width:36rem;margin-top:clamp(.5rem,2.2vh,1.6rem);padding:clamp(.8rem,1.8vh,1.3rem) clamp(.9rem,2vw,1.4rem);border:1px solid var(--line);border-radius:14px;background:rgba(4,15,63,.28)}
+.book{display:grid;gap:clamp(.35rem,.9vh,.65rem);max-width:36rem;margin-top:clamp(.5rem,2.2vh,1.6rem);padding:clamp(.8rem,1.8vh,1.3rem) clamp(.9rem,2vw,1.4rem);border:1px solid var(--line);border-radius:14px;background:rgba(4,15,63,.28)}
+.book-title{font-family:var(--display);font-weight:500;font-size:1.15rem;color:var(--pale-peri);margin:0}
+.book-title span{color:var(--sun);font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;display:block;margin-bottom:.15rem}
+.book p{margin:0}
+.btn{justify-self:start;font-family:var(--display);font-weight:500;font-size:1rem;text-decoration:none;padding:clamp(.55rem,1.1vh,.8rem) 1.4rem;border-radius:999px;background:linear-gradient(135deg,#F3E7A8,#F3D55B);color:var(--ink);transition:transform .25s,box-shadow .25s;margin-top:.2rem}
+.btn:hover{transform:translateY(-1px);box-shadow:0 0 24px rgba(243,213,91,.3)}
+form{display:grid;gap:clamp(.35rem,.8vh,.6rem);max-width:36rem;padding:clamp(.8rem,1.8vh,1.3rem) clamp(.9rem,2vw,1.4rem);border:1px solid var(--line);border-radius:14px;background:rgba(4,15,63,.28)}
 .form-title{font-family:var(--display);font-weight:500;font-size:.95rem;color:var(--pale-peri);margin:0}
 .row{display:flex;gap:.6rem;flex-wrap:wrap}
 @media (max-width:520px){.row input{flex-basis:100%}}
@@ -66,7 +73,8 @@ input::placeholder{color:rgba(211,214,238,.5)}
 input:focus{outline:0;border-color:var(--starlight)}
 button{font-family:var(--display);font-weight:500;font-size:1rem;padding:clamp(.55rem,1.1vh,.8rem) 1.4rem;border-radius:999px;border:0;cursor:pointer;background:linear-gradient(135deg,#F3E7A8,#F3D55B);color:var(--ink);transition:transform .25s,box-shadow .25s}
 button:hover{transform:translateY(-1px);box-shadow:0 0 24px rgba(243,213,91,.3)}
-.note{font-size:.88rem;color:var(--slate);margin:0;min-height:1.3em}
+.note{font-size:.88rem;color:var(--slate);margin:0}
+.news-note{min-height:1.3em}
 footer{flex:none;padding:0 var(--gr) clamp(10px,2.4vh,28px) var(--gl);font-size:.82rem;color:var(--slate);opacity:.75;text-align:center}
 :focus-visible{outline:2px solid var(--starlight);outline-offset:3px}
 @media (max-height:720px){
@@ -74,11 +82,13 @@ footer{flex:none;padding:0 var(--gr) clamp(10px,2.4vh,28px) var(--gl);font-size:
   .logo{--logo-w:min(210px,48vw,21vh)}
   .col{gap:clamp(.4rem,1.3vh,1rem)}
   main{padding-top:1.5vh;padding-bottom:1vh}
-  form{margin-top:1vh;padding:.55rem .8rem;gap:.3rem}
+  .book{margin-top:1vh;padding:.55rem .8rem;gap:.3rem}
+  .btn{padding-top:.5rem;padding-bottom:.5rem}
+  form{padding:.55rem .8rem;gap:.3rem}
   .row{gap:.45rem}
   input,button{padding-top:.5rem;padding-bottom:.5rem}
+  .news-note{min-height:0}
   .copy{gap:.35rem}
-  .note{min-height:0}
 }
 </style>
 </head>
@@ -89,8 +99,8 @@ footer{flex:none;padding:0 var(--gr) clamp(10px,2.4vh,28px) var(--gl);font-size:
     <p class="eyebrow">Coming soon</p>
     <h1>Empowering humans<br>at the core of transformation</h1>
     <div class="copy">
-      <p>Behind every change are people finding their way.<br>I help leaders, teams and organizations navigate it with clearer communication, stronger trust and a shared way forward.</p>
-      <p>Through coaching, consulting and facilitation, I work alongside you and the people who will shape the change.</p>
+      <p>Behind every change are people finding their way.<br>I help leaders, teams and organizations navigate it with clearer communication, stronger trust and a shared way&nbsp;forward.</p>
+      <p>Through coaching, consulting and facilitation, I work alongside you and the people who will shape the&nbsp;change.</p>
     </div>
     <div class="rule" aria-hidden="true"></div>
     <div>
@@ -98,16 +108,22 @@ footer{flex:none;padding:0 var(--gr) clamp(10px,2.4vh,28px) var(--gl);font-size:
       <p class="strap">Culture. Teams. Trust.</p>
     </div>
     <a class="email" href="mailto:jill@atbluesky.com">jill@atbluesky.com</a>
+    <section class="book" aria-labelledby="book-title">
+      <h2 class="book-title" id="book-title"><span>Free · 30 minutes · Zoom</span>Blue Sky Conversation</h2>
+      <p>Change is easier when you don’t face it alone. In this free intro coaching session, we focus on what matters most to you right now: a decision, a new role, a team that needs to pull together. It’s real coaching, not a sales call.</p>
+      <p>You’ll leave with a clearer next step, and we’ll both get a feel for whether working together is the right&nbsp;fit.</p>
+      <a class="btn" href="https://calendar.app.google/Daa2EynTBH3m7YvE7" target="_blank" rel="noopener">Book your free session</a>
+    </section>
     <form id="wait" novalidate
           data-action="https://docs.google.com/forms/d/e/1FAIpQLSegn0_3_znTDg8VU95qyZ-X4zN9XmnNzF9Y-jry-QNCpuPLHw/formResponse"
           data-entry-name="entry.1260131103" data-entry-email="entry.418656498">
-      <p class="form-title">Join the waiting list</p>
+      <p class="form-title">Not ready to book yet? Get Jill’s newsletter.</p>
       <div class="row">
         <input id="w-name" name="name" type="text" autocomplete="name" placeholder="Full name" aria-label="Full name" required>
         <input id="w-email" name="email" type="email" autocomplete="email" placeholder="Email" aria-label="Email" required>
-        <button type="submit">Join</button>
+        <button type="submit">Sign up</button>
       </div>
-      <p class="note" id="w-note" aria-live="polite"></p>
+      <p class="note news-note" id="w-note" aria-live="polite"></p>
     </form>
     <iframe name="gform-sink" title="" hidden></iframe>
   </div>
@@ -121,12 +137,12 @@ footer{flex:none;padding:0 var(--gr) clamp(10px,2.4vh,28px) var(--gl);font-size:
     ev.preventDefault();
     if(!name.value.trim()){name.focus();n.textContent='Please enter your name.';return;}
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.value)){email.focus();n.textContent='Please enter a valid email address.';return;}
-    if(!eName||!eEmail){n.textContent='The waiting list opens with the site. Until then, write to jill@atbluesky.com.';return;}
+    if(!eName||!eEmail){n.textContent='The newsletter opens with the site. Until then, write to jill@atbluesky.com.';return;}
     // Post to Google Forms through a hidden iframe: no page change, no cross-origin read needed.
     var g=document.createElement('form');g.method='POST';g.action=action;g.target='gform-sink';g.hidden=true;
     [[eName,name.value.trim()],[eEmail,email.value.trim()],['emailAddress',email.value.trim()]].forEach(function(kv){var i=document.createElement('input');i.type='hidden';i.name=kv[0];i.value=kv[1];g.appendChild(i);});
     document.body.appendChild(g);g.submit();g.remove();
-    n.textContent='Thank you. You’re on the list.';name.value='';email.value='';
+    n.textContent='Thank you. You’re signed up for the newsletter.';name.value='';email.value='';
   });
   [name,email].forEach(function(i){i.addEventListener('input',function(){n.textContent='';});});
 })();
