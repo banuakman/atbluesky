@@ -35,16 +35,17 @@
   --gl:max(20px,env(safe-area-inset-left,0px)); --gr:max(20px,env(safe-area-inset-right,0px));
 }
 *{box-sizing:border-box}
-html,body{margin:0;height:100%}
+html,body{margin:0}
+html{background:#040F3F}
 body{
   background:
     radial-gradient(70% 60% at 94% 4%,rgba(226,238,255,.38) 0%,rgba(191,220,255,.16) 24%,rgba(120,170,255,.07) 46%,rgba(18,64,216,0) 68%),
     linear-gradient(168deg,#1240D8 0%,#0E36B2 32%,#0A2C8A 62%,#040F3F 100%);
   background-attachment:fixed;
   color:var(--white);font-family:var(--body);font-size:clamp(.92rem,1.85vh,1.1rem);line-height:1.5;-webkit-font-smoothing:antialiased;
-  display:flex;flex-direction:column;height:100vh;height:100svh;overflow:auto;
+  display:flex;flex-direction:column;min-height:100vh;min-height:100svh;
 }
-main{flex:1;min-height:0;overflow:auto;display:flex;align-items:center;justify-content:center;padding:clamp(12px,3vh,40px) var(--gr) clamp(8px,2vh,24px) var(--gl)}
+main{flex:1;display:flex;align-items:center;justify-content:center;padding:clamp(12px,3vh,40px) var(--gr) clamp(8px,2vh,24px) var(--gl)}
 .col{width:100%;max-width:50rem;display:grid;gap:clamp(.55rem,1.8vh,1.4rem)}
 /* the artwork has 11.3% of clear space before the a; pull it left so the a sits on the column's edge */
 .logo{--logo-w:min(250px,56vw,30vh);width:var(--logo-w);margin-left:calc(var(--logo-w) * -0.1133);height:auto;display:block}
@@ -63,7 +64,17 @@ h1{font-family:var(--display);font-weight:400;font-size:clamp(1.5rem,min(4.4vw,5
 .book p{margin:0}
 .btn{justify-self:start;font-family:var(--display);font-weight:500;font-size:1rem;text-decoration:none;padding:clamp(.55rem,1.1vh,.8rem) 1.4rem;border-radius:999px;background:linear-gradient(135deg,#F3E7A8,#F3D55B);color:var(--ink);transition:transform .25s,box-shadow .25s;margin-top:.2rem}
 .btn:hover{transform:translateY(-1px);box-shadow:0 0 24px rgba(243,213,91,.3)}
-.note{font-size:.88rem;color:var(--slate)}
+form{display:grid;gap:clamp(.35rem,.8vh,.6rem);max-width:36rem;padding:clamp(.8rem,1.8vh,1.3rem) clamp(.9rem,2vw,1.4rem);border:1px solid var(--line);border-radius:14px;background:rgba(4,15,63,.28)}
+.form-title{font-family:var(--display);font-weight:500;font-size:.95rem;color:var(--pale-peri);margin:0}
+.row{display:flex;gap:.6rem;flex-wrap:wrap}
+@media (max-width:520px){.row input{flex-basis:100%}}
+input{flex:1 1 11rem;min-width:0;font:inherit;font-size:1rem;color:var(--white);background:rgba(4,15,63,.4);border:1px solid var(--line);border-radius:999px;padding:clamp(.55rem,1.1vh,.8rem) 1.1rem;transition:border-color .25s}
+input::placeholder{color:rgba(211,214,238,.5)}
+input:focus{outline:0;border-color:var(--starlight)}
+button{font-family:var(--display);font-weight:500;font-size:1rem;padding:clamp(.55rem,1.1vh,.8rem) 1.4rem;border-radius:999px;border:0;cursor:pointer;background:linear-gradient(135deg,#F3E7A8,#F3D55B);color:var(--ink);transition:transform .25s,box-shadow .25s}
+button:hover{transform:translateY(-1px);box-shadow:0 0 24px rgba(243,213,91,.3)}
+.note{font-size:.88rem;color:var(--slate);margin:0}
+.news-note{min-height:1.3em}
 footer{flex:none;padding:0 var(--gr) clamp(10px,2.4vh,28px) var(--gl);font-size:.82rem;color:var(--slate);opacity:.75;text-align:center}
 :focus-visible{outline:2px solid var(--starlight);outline-offset:3px}
 @media (max-height:720px){
@@ -73,6 +84,10 @@ footer{flex:none;padding:0 var(--gr) clamp(10px,2.4vh,28px) var(--gl);font-size:
   main{padding-top:1.5vh;padding-bottom:1vh}
   .book{margin-top:1vh;padding:.55rem .8rem;gap:.3rem}
   .btn{padding-top:.5rem;padding-bottom:.5rem}
+  form{padding:.55rem .8rem;gap:.3rem}
+  .row{gap:.45rem}
+  input,button{padding-top:.5rem;padding-bottom:.5rem}
+  .news-note{min-height:0}
   .copy{gap:.35rem}
 }
 </style>
@@ -95,12 +110,43 @@ footer{flex:none;padding:0 var(--gr) clamp(10px,2.4vh,28px) var(--gl);font-size:
     <a class="email" href="mailto:jill@atbluesky.com">jill@atbluesky.com</a>
     <section class="book" aria-labelledby="book-title">
       <h2 class="book-title" id="book-title"><span>Free · 30 minutes · on Zoom</span>Blue Sky Conversation</h2>
-      <p>A free intro coaching session with Jill. Bring one thing on your mind and leave with a&nbsp;clearer next&nbsp;step.</p>
+      <p>Change is easier when you don’t face it alone. In this free intro coaching session, we focus on what matters most to you right now: a decision, a new role, a team that needs to pull together. It’s real coaching, not a sales call.</p>
+      <p>You’ll leave with a clearer next step, and we’ll both get a feel for whether working together is the right&nbsp;fit.</p>
       <a class="btn" href="https://calendar.app.google/Daa2EynTBH3m7YvE7" target="_blank" rel="noopener">Book your free session</a>
       <p class="note">Jill sends your Zoom link with the calendar&nbsp;invite.</p>
     </section>
+    <form id="wait" novalidate
+          data-action="https://docs.google.com/forms/d/e/1FAIpQLSegn0_3_znTDg8VU95qyZ-X4zN9XmnNzF9Y-jry-QNCpuPLHw/formResponse"
+          data-entry-name="entry.1260131103" data-entry-email="entry.418656498">
+      <p class="form-title">Not ready to book yet? Get Jill’s newsletter.</p>
+      <div class="row">
+        <input id="w-name" name="name" type="text" autocomplete="name" placeholder="Full name" aria-label="Full name" required>
+        <input id="w-email" name="email" type="email" autocomplete="email" placeholder="Email" aria-label="Email" required>
+        <button type="submit">Sign up</button>
+      </div>
+      <p class="note news-note" id="w-note" aria-live="polite"></p>
+    </form>
+    <iframe name="gform-sink" title="" hidden></iframe>
   </div>
 </main>
 <footer>© 2026 At Blue Sky. All rights reserved.</footer>
+<script>
+(function(){
+  var f=document.getElementById('wait'),n=document.getElementById('w-note'),name=document.getElementById('w-name'),email=document.getElementById('w-email');
+  var action=f.getAttribute('data-action'),eName=f.getAttribute('data-entry-name'),eEmail=f.getAttribute('data-entry-email');
+  f.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    if(!name.value.trim()){name.focus();n.textContent='Please enter your name.';return;}
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.value)){email.focus();n.textContent='Please enter a valid email address.';return;}
+    if(!eName||!eEmail){n.textContent='The newsletter opens with the site. Until then, write to jill@atbluesky.com.';return;}
+    // Post to Google Forms through a hidden iframe: no page change, no cross-origin read needed.
+    var g=document.createElement('form');g.method='POST';g.action=action;g.target='gform-sink';g.hidden=true;
+    [[eName,name.value.trim()],[eEmail,email.value.trim()],['emailAddress',email.value.trim()]].forEach(function(kv){var i=document.createElement('input');i.type='hidden';i.name=kv[0];i.value=kv[1];g.appendChild(i);});
+    document.body.appendChild(g);g.submit();g.remove();
+    n.textContent='Thank you. You’re signed up for the newsletter.';name.value='';email.value='';
+  });
+  [name,email].forEach(function(i){i.addEventListener('input',function(){n.textContent='';});});
+})();
+</script>
 </body>
 </html>
